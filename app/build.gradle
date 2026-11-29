@@ -1,42 +1,45 @@
 plugins {
     id 'com.android.application'
     id 'kotlin-android'
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.10'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.4.21'
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.21'
+    id 'com.google.devtools.ksp' version '2.3.13'
 }
 
 android {
     namespace 'kittoku.osc'
 
-    compileSdk 36
+    compileSdk 37
 
     defaultConfig {
-        applicationId "kittoku.osc"
-        minSdk 23
+        applicationId "com.dauuuuuud.sstpvpn"
+        minSdk 24
         targetSdk 36
-        versionCode 50
-        versionName "1.10.3"
+        versionCode 100
+        versionName "2.0.0"
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = '17'
     }
 
     buildFeatures {
-        viewBinding true
+        compose true
         buildConfig true
     }
 }
@@ -67,6 +70,7 @@ dependencies {
     implementation 'androidx.cardview:cardview:1.0.0'
     
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2'
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 }
